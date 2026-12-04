@@ -112,14 +112,14 @@ class PortfolioPageTests(TestCase):
         self.assertContains(
             response,
             '<a class="portfolio-button" '
-            'href="https://massar-arabic-reports.magiccrumb70.chatgpt.site" '
+            'href="https://massar-arabic-reports.wasmer.app" '
             'target="_blank" rel="noopener noreferrer">Try the Massar demo'
             '<span class="visually-hidden"> (opens in a new tab)</span></a>',
             html=True,
         )
         self.assertContains(
             response,
-            '<a href="https://massar-arabic-reports.magiccrumb70.chatgpt.site/sample-report.pdf" '
+            '<a href="https://massar-arabic-reports.wasmer.app/sample-report.pdf" '
             'target="_blank" rel="noopener noreferrer">View sample report (PDF)'
             '<span class="visually-hidden"> (opens in a new tab)</span></a>',
             html=True,
