@@ -103,6 +103,30 @@ class PortfolioPageTests(TestCase):
         visible_text = strip_tags(response.content.decode())
         self.assertNotIn("Schooms", visible_text)
 
+    @override_settings(ENGINEERING_LAB_ENABLED=False)
+    def test_public_massar_demo_is_listed_independently_of_the_engineering_lab(self):
+        response = self.client.get(reverse("HusseinAh:home"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="massar-project-title"')
+        self.assertContains(
+            response,
+            '<a class="portfolio-button" '
+            'href="https://massar-arabic-reports.magiccrumb70.chatgpt.site" '
+            'target="_blank" rel="noopener noreferrer">Try the Massar demo'
+            '<span class="visually-hidden"> (opens in a new tab)</span></a>',
+            html=True,
+        )
+        self.assertContains(
+            response,
+            '<a href="https://massar-arabic-reports.magiccrumb70.chatgpt.site/sample-report.pdf" '
+            'target="_blank" rel="noopener noreferrer">View sample report (PDF)'
+            '<span class="visually-hidden"> (opens in a new tab)</span></a>',
+            html=True,
+        )
+        self.assertContains(response, "fictional school data")
+        self.assertContains(response, "without uploading the CSV")
+
     def test_portfolio_does_not_load_bootstrap_or_google_fonts(self):
         response = self.client.get(reverse("HusseinAh:home"))
         html = response.content.decode()
