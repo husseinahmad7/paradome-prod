@@ -12,6 +12,7 @@
     <link rel="canonical" href="https://paradome.pythonanywhere.com/">
     <link rel="icon" type="image/x-icon" href="{% static 'images/icon.png' %}">
     <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+    <link rel="stylesheet" href="{% static 'css/portfolio-services.css' %}">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Hussein Ahmad | Full-Stack, DevOps, AI &amp; MLOps Engineer">
@@ -64,6 +65,7 @@
     }
     </script>
     <script src="{% static 'js/portfolio.js' %}" defer></script>
+    <script src="{% static 'js/portfolio-services.js' %}" defer></script>
 </head>
 <body class="portfolio-page">
     <a class="skip-link" href="#portfolio-main">Skip to main content</a>
@@ -86,6 +88,7 @@
                     <a href="#section-exp" data-nav-target="section-exp">Experience</a>
                     <a href="#section-projects" data-nav-target="section-projects">Projects</a>
                     <a href="{% static 'files/Hussein_Ahmad_Resume.pdf' %}" target="_blank" rel="noopener noreferrer">Résumé<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <a href="#section-services" data-nav-target="section-services">Services</a>
                     <a href="#section-contact" data-nav-target="section-contact">Contact</a>
                 </div>
                 <form class="demo-form demo-form-nav" method="post" action="{% url 'users:demo_login' %}">
@@ -374,6 +377,144 @@
                         <h3>Applied AI systems</h3>
                         <p>Launching NLP, retrieval, agent, and generative-AI projects that can be deployed and maintained.</p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-services" class="portfolio-section services-section" tabindex="-1">
+            <div class="portfolio-container">
+                <div class="section-heading services-heading">
+                    <p class="services-eyebrow">Services / interactive previews</p>
+                    <h2>Small tools for real work.</h2>
+                    <p>Try a workflow with fictional data, then ask what it would take to fit your team. These are working previews, not live integrations or subscription products.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <p class="service-tag">Education · Live demo</p>
+                        <h3>Massar Arabic Reports</h3>
+                        <p>Turn CSV rows into Arabic-first A4 reports; preview filters and print without uploading the file.</p>
+                        <a href="https://massar-arabic-reports.wasmer.app/">Try Massar <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Commerce · Interactive demo</p>
+                        <h3>Cash-on-delivery Reconciliation</h3>
+                        <p>Compare order exports with courier settlements and separate unresolved differences from confirmed matches.</p>
+                        {% if portfolio_demos_available %}<a href="demos/cod-reconcile/">Try COD reconciliation <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Cash-on-delivery Reconciliation">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Commerce · Interactive demo</p>
+                        <h3>Supplier Stock Checker</h3>
+                        <p>Review stock and price changes from a supplier feed before applying updates to a store.</p>
+                        {% if portfolio_demos_available %}<a href="demos/supplier-stock-check/">Try the supplier checker <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Supplier Stock Checker">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Agency operations · Interactive demo</p>
+                        <h3>Arabic Client Onboarding</h3>
+                        <p>See what’s missing from a project brief and track asset links and approvals without hosting client files.</p>
+                        {% if portfolio_demos_available %}<a href="demos/client-onboarding/">Try the onboarding checklist <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Arabic Client Onboarding">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Operations · Interactive demo</p>
+                        <h3>Renewal Tracker</h3>
+                        <p>Turn a spreadsheet of permits and inspections into a prioritized list with clear owners.</p>
+                        {% if portfolio_demos_available %}<a href="demos/renewal-tracker/">Try the renewal tracker <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Renewal Tracker">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Media · Interactive demo</p>
+                        <h3>Arabic Subtitle QA</h3>
+                        <p>Review timing, overlaps and mixed-direction text in Arabic subtitles before delivery.</p>
+                        {% if portfolio_demos_available %}<a href="demos/arabic-subtitle-qa/">Try the subtitle checker <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Arabic Subtitle QA">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Infrastructure · Interactive demo</p>
+                        <h3>Restore Evidence</h3>
+                        <p>Review a backup restore receipt and show what the test actually verified, not just that a backup exists.</p>
+                        {% if portfolio_demos_available %}<a href="demos/restore-evidence/">Try the restore report <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Restore Evidence">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card">
+                        <p class="service-tag">Scheduling · Interactive demo</p>
+                        <h3>Cancellation Waitlist</h3>
+                        <p>Find a suitable person for an open appointment, prepare an invitation and track who filled the slot.</p>
+                        {% if portfolio_demos_available %}<a href="demos/slot-waitlist/">Try the waitlist <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Cancellation Waitlist">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                    </article>
+                    <article class="service-card service-studio">
+                        <p class="service-tag">Education · Case study</p>
+                        <h3>ForgeEdu</h3>
+                        <p>School operations across attendance, exams, finance, transport and family communications.</p>
+                        <a href="https://husseinahmad7.github.io/schooms/">Explore the ForgeEdu case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card service-studio">
+                        <p class="service-tag">Document workflows · By inquiry</p>
+                        <h3>Templateer</h3>
+                        <p>Ask about reusable document templates and PDF generation for your own workflow.</p>
+                        <a href="#service-request" data-request-service="Templateer">Ask about Templateer <span aria-hidden="true">↘</span></a>
+                    </article>
+                </div>
+
+                <div id="service-request" class="service-request" tabindex="-1">
+                    <div class="request-intro">
+                        <p class="services-eyebrow">Start a conversation</p>
+                        <h3>Request information or a call.</h3>
+                        <p>Tell me what you’re trying to improve. I’ll reply by email. A proposed time is not a confirmed booking.</p>
+                        <a href="mailto:h7ussein.ahmad@gmail.com">Email Hussein directly</a>
+                    </div>
+                    <form id="request-form" class="request-form" hidden aria-describedby="request-privacy">
+                        <p id="request-privacy">This form prepares an email on this device. Nothing is sent until you send it from your email app.</p>
+                        <div class="request-fields">
+                            <label>Request type
+                                <select name="kind">
+                                    <option value="info">Request information</option>
+                                    <option value="call">Request a call</option>
+                                </select>
+                            </label>
+                            <label>Service
+                                <select name="service">
+                                    <option>General inquiry</option>
+                                    <option>Massar Arabic Reports</option>
+                                    <option>Cash-on-delivery Reconciliation</option>
+                                    <option>Supplier Stock Checker</option>
+                                    <option>Arabic Client Onboarding</option>
+                                    <option>Renewal Tracker</option>
+                                    <option>Arabic Subtitle QA</option>
+                                    <option>Restore Evidence</option>
+                                    <option>Cancellation Waitlist</option>
+                                    <option>ForgeEdu</option>
+                                    <option>Templateer</option>
+                                </select>
+                            </label>
+                            <label>Your name
+                                <input name="name" autocomplete="name" required maxlength="80">
+                            </label>
+                            <label>Your email
+                                <input name="email" type="email" autocomplete="email" required maxlength="150">
+                            </label>
+                        </div>
+                        <fieldset id="request-call-fields" hidden disabled>
+                            <legend>Proposed call time</legend>
+                            <div class="request-fields">
+                                <label>Date <input name="date" type="date" required></label>
+                                <label>Time <input name="time" type="time" required></label>
+                                <label class="request-full">Time zone
+                                    <input name="timezone" required maxlength="64" placeholder="e.g. Asia/Damascus or UTC+03:00">
+                                </label>
+                            </div>
+                        </fieldset>
+                        <label>What would you like to discuss?
+                            <textarea name="details" rows="4" required maxlength="600" dir="auto" placeholder="A brief goal or context is enough."></textarea>
+                        </label>
+                        <button class="portfolio-button portfolio-button-primary" type="submit">Prepare request</button>
+                        <div id="request-preview" hidden>
+                            <label>Email draft
+                                <textarea id="request-draft" dir="auto" readonly rows="8"></textarea>
+                            </label>
+                            <div class="request-actions">
+                                <a class="portfolio-button portfolio-button-primary" id="request-mail" href="mailto:h7ussein.ahmad@gmail.com">Open email app</a>
+                                <button class="portfolio-button" id="request-copy" type="button">Copy draft</button>
+                            </div>
+                        </div>
+                        <p id="request-status" class="request-status" role="status"></p>
+                    </form>
+                    <noscript><p>JavaScript is required to prepare a draft. The direct email link still works.</p></noscript>
                 </div>
             </div>
         </section>

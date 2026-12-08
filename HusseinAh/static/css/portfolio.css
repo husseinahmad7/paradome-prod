@@ -1083,6 +1083,10 @@ button:focus-visible,
 }
 
 @media (max-width: 560px) {
+    .timeline-item-featured {
+        margin-inline: 0;
+    }
+
     .portfolio-container {
         width: min(100% - 24px, var(--portfolio-container));
     }

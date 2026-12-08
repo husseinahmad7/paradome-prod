@@ -1,0 +1,10 @@
+[package]
+name = "your-wasmer-owner/hussein-ahmad-portfolio"
+version = "0.1.0"
+description = "Hussein Ahmad’s portfolio and interactive service demos"
+
+[dependencies]
+"wasmer/static-web-server" = "1"
+
+[fs]
+public = "public"
