@@ -25,8 +25,10 @@ in a deployment that actually serves the seven demo paths.
 Follow [Wasmer's static site guide](https://docs.wasmer.io/edge/guides/static-site/) and
 [local manifest example](https://docs.wasmer.io/edge/guides/react-static-site/).
 Copy `app.yaml.example` and `wasmer.toml.example` to `app.yaml` and `wasmer.toml`, replace the Wasmer owner
-with the intended account, and confirm the app name and Hobby plan. From this directory,
-after securely authenticating the CLI, run `wasmer deploy`. The two live manifests and the generated
+with the intended account, and confirm the app name and plan. Wasmer's [pricing page](https://wasmer.io/pricing)
+lists Hobby for personal, noncommercial projects. Before publishing a Services page that solicits client work,
+verify that the account's plan permits this use. Do not start a paid plan or trial without the owner's approval.
+From this directory, after securely authenticating the CLI, run `wasmer deploy`. The two live manifests and the generated
 `public/` tree are intentionally ignored by Git. Do not copy credentials or environment files
 into the package. Verify the public URL and each demo after publication.
 
