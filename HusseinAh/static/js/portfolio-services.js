@@ -10,6 +10,47 @@
     const status = document.getElementById("request-status");
     const recipient = "h7ussein.ahmad@gmail.com";
 
+    const finder = document.getElementById("service-finder");
+    const result = document.getElementById("service-finder-status");
+    const cards = Array.from(document.querySelectorAll("[data-service-group]"));
+    const filters = Array.from(document.querySelectorAll("[data-service-filter]"));
+    const briefHint = document.getElementById("service-brief-hint");
+    const cardByService = new Map(cards.map(card => [card.dataset.serviceTitle, card]));
+
+    function showWorkflows(group) {
+        let count = 0;
+        for (const card of cards) {
+            card.hidden = group !== "All workflows" && card.dataset.serviceGroup !== group;
+            if (!card.hidden) count++;
+        }
+        for (const button of filters) {
+            button.setAttribute("aria-pressed", String(button.dataset.serviceFilter === group));
+        }
+        result.textContent = count + (count === 1 ? " workflow" : " workflows") + " shown";
+    }
+
+    function revealLinkedCard() {
+        const card = cards.find(card => "#" + card.id === location.hash);
+        if (!card || !card.hidden) return;
+        showWorkflows(card.dataset.serviceGroup);
+        card.scrollIntoView();
+    }
+
+    function syncBriefHint() {
+        const card = cardByService.get(fields.service.value);
+        briefHint.textContent = card?.dataset.briefHint || "";
+        briefHint.hidden = !card;
+    }
+
+    if (finder && result && cards.length && filters.length) {
+        for (const button of filters) {
+            button.addEventListener("click", () => showWorkflows(button.dataset.serviceFilter));
+        }
+        window.addEventListener("hashchange", revealLinkedCard);
+        showWorkflows("All workflows");
+        finder.hidden = false;
+    }
+
     function clearDraft() {
         preview.hidden = true;
         draft.value = "";
@@ -28,11 +69,16 @@
 
     document.querySelectorAll("[data-request-service]").forEach(function (link) {
         link.addEventListener("click", function () {
-            fields.service.value = link.dataset.requestService;
+            const service = link.dataset.requestService;
+            if (!cardByService.has(service)) return;
+            fields.service.value = service;
+            syncBriefHint();
             clearDraft();
+            requestAnimationFrame(() => fields.service.focus({preventScroll: true}));
         });
     });
 
+    fields.service.addEventListener("change", syncBriefHint);
     fields.kind.addEventListener("change", syncKind);
     form.addEventListener("input", clearDraft);
     form.addEventListener("change", clearDraft);
@@ -83,6 +129,7 @@
     });
 
     syncKind();
+    syncBriefHint();
     clearDraft();
     form.hidden = false;
 })();

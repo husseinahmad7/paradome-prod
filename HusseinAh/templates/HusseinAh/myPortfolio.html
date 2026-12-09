@@ -388,66 +388,108 @@
                     <h2>Small tools for real work.</h2>
                     <p>Try a workflow with fictional data, then ask what it would take to fit your team. These are working previews, not live integrations or subscription products.</p>
                 </div>
+                <div class="service-finder" id="service-finder" hidden>
+                    <div class="service-finder-intro">
+                        <p class="services-eyebrow">Demo finder</p>
+                        <h3>What are you trying to improve?</h3>
+                    </div>
+                    <div class="service-filters" role="group" aria-label="Filter by workflow">
+                        <button type="button" aria-pressed="true" data-service-filter="All workflows">All workflows</button>
+                        <button type="button" aria-pressed="false" data-service-filter="Arabic &amp; documents">Arabic &amp; documents</button>
+                        <button type="button" aria-pressed="false" data-service-filter="Store operations">Store operations</button>
+                        <button type="button" aria-pressed="false" data-service-filter="Team workflows">Team workflows</button>
+                    </div>
+                    <p class="service-finder-status" id="service-finder-status" role="status"></p>
+                </div>
                 <div class="services-grid">
-                    <article class="service-card">
+                    <article class="service-card" id="service-massar" data-service-group="Arabic &amp; documents" data-service-title="Massar Arabic Reports" data-brief-hint="What does your CSV look like, and who needs the printed report?">
                         <p class="service-tag">Education · Live demo</p>
                         <h3>Massar Arabic Reports</h3>
                         <p>Turn CSV rows into Arabic-first A4 reports; preview filters and print without uploading the file.</p>
-                        <a href="https://massar-arabic-reports.wasmer.app/">Try Massar <span aria-hidden="true">↗</span></a>
+                        <p class="service-scenario">Filter a fictional class and preview one A4 report.</p>
+                        <div class="service-card-actions"><a href="https://massar-arabic-reports.wasmer.app/">Try Massar <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Massar Arabic Reports" aria-label="Ask about Massar Arabic Reports">Ask about this <span aria-hidden="true">↘</span></a>
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-cod" data-service-group="Store operations" data-service-title="Cash-on-delivery Reconciliation" data-brief-hint="Which courier exports do you use, and what takes longest at month close?">
                         <p class="service-tag">Commerce · Interactive demo</p>
                         <h3>Cash-on-delivery Reconciliation</h3>
                         <p>Compare order exports with courier settlements and separate unresolved differences from confirmed matches.</p>
-                        {% if portfolio_demos_available %}<a href="demos/cod-reconcile/">Try COD reconciliation <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Cash-on-delivery Reconciliation">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Compare sample orders and a courier payout; inspect the unresolved batch.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/cod-reconcile/">Try COD reconciliation <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Cash-on-delivery Reconciliation" aria-label="Ask about Cash-on-delivery Reconciliation">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Cash-on-delivery Reconciliation">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-supplier" data-service-group="Store operations" data-service-title="Supplier Stock Checker" data-brief-hint="What columns does your supplier send, and which changes need approval?">
                         <p class="service-tag">Commerce · Interactive demo</p>
                         <h3>Supplier Stock Checker</h3>
                         <p>Review stock and price changes from a supplier feed before applying updates to a store.</p>
-                        {% if portfolio_demos_available %}<a href="demos/supplier-stock-check/">Try the supplier checker <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Supplier Stock Checker">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Compare two stock lists and preview which rows would change.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/supplier-stock-check/">Try the supplier checker <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Supplier Stock Checker" aria-label="Ask about Supplier Stock Checker">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Supplier Stock Checker">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-onboarding" data-service-group="Team workflows" data-service-title="Arabic Client Onboarding" data-brief-hint="What do clients usually forget to send before work can start?">
                         <p class="service-tag">Agency operations · Interactive demo</p>
                         <h3>Arabic Client Onboarding</h3>
                         <p>See what’s missing from a project brief and track asset links and approvals without hosting client files.</p>
-                        {% if portfolio_demos_available %}<a href="demos/client-onboarding/">Try the onboarding checklist <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Arabic Client Onboarding">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Find missing assets and draft a follow-up for a sample project.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/client-onboarding/">Try the onboarding checklist <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Arabic Client Onboarding" aria-label="Ask about Arabic Client Onboarding">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Arabic Client Onboarding">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-renewals" data-service-group="Team workflows" data-service-title="Renewal Tracker" data-brief-hint="What expires, who owns it, and how early do they need a reminder?">
                         <p class="service-tag">Operations · Interactive demo</p>
                         <h3>Renewal Tracker</h3>
                         <p>Turn a spreadsheet of permits and inspections into a prioritized list with clear owners.</p>
-                        {% if portfolio_demos_available %}<a href="demos/renewal-tracker/">Try the renewal tracker <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Renewal Tracker">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Filter upcoming renewals and export one calendar reminder.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/renewal-tracker/">Try the renewal tracker <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Renewal Tracker" aria-label="Ask about Renewal Tracker">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Renewal Tracker">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-subtitles" data-service-group="Arabic &amp; documents" data-service-title="Arabic Subtitle QA" data-brief-hint="Which subtitle formats and Arabic editorial checks matter to you?">
                         <p class="service-tag">Media · Interactive demo</p>
                         <h3>Arabic Subtitle QA</h3>
                         <p>Review timing, overlaps and mixed-direction text in Arabic subtitles before delivery.</p>
-                        {% if portfolio_demos_available %}<a href="demos/arabic-subtitle-qa/">Try the subtitle checker <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Arabic Subtitle QA">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Load sample subtitles and inspect timing and mixed-direction warnings.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/arabic-subtitle-qa/">Try the subtitle checker <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Arabic Subtitle QA" aria-label="Ask about Arabic Subtitle QA">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Arabic Subtitle QA">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-restore" data-service-group="Team workflows" data-service-title="Restore Evidence" data-brief-hint="Which restores do you test, and what evidence should your report include?">
                         <p class="service-tag">Infrastructure · Interactive demo</p>
                         <h3>Restore Evidence</h3>
                         <p>Review a backup restore receipt and show what the test actually verified, not just that a backup exists.</p>
-                        {% if portfolio_demos_available %}<a href="demos/restore-evidence/">Try the restore report <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Restore Evidence">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Compare synthetic evidence with the checks a real restore still needs.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/restore-evidence/">Try the restore report <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Restore Evidence" aria-label="Ask about Restore Evidence">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Restore Evidence">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card">
+                    <article class="service-card" id="service-waitlist" data-service-group="Team workflows" data-service-title="Cancellation Waitlist" data-brief-hint="Which rules determine who gets a newly opened appointment first?">
                         <p class="service-tag">Scheduling · Interactive demo</p>
                         <h3>Cancellation Waitlist</h3>
                         <p>Find a suitable person for an open appointment, prepare an invitation and track who filled the slot.</p>
-                        {% if portfolio_demos_available %}<a href="demos/slot-waitlist/">Try the waitlist <span aria-hidden="true">↗</span></a>{% else %}<a href="#service-request" data-request-service="Cancellation Waitlist">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        <p class="service-scenario">Rank fictional candidates and fill a canceled slot once.</p>
+                        <div class="service-card-actions">{% if portfolio_demos_available %}<a href="demos/slot-waitlist/">Try the waitlist <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="Cancellation Waitlist" aria-label="Ask about Cancellation Waitlist">Ask about this <span aria-hidden="true">↘</span></a>{% else %}<a href="#service-request" data-request-service="Cancellation Waitlist">Request a demo <span aria-hidden="true">↘</span></a>{% endif %}
+                        </div>
                     </article>
-                    <article class="service-card service-studio">
+                    <article class="service-card service-studio" id="service-forgeedu" data-service-group="Arabic &amp; documents" data-service-title="ForgeEdu" data-brief-hint="Which school workflow would you like to improve first?">
                         <p class="service-tag">Education · Case study</p>
                         <h3>ForgeEdu</h3>
                         <p>School operations across attendance, exams, finance, transport and family communications.</p>
-                        <a href="https://husseinahmad7.github.io/schooms/">Explore the ForgeEdu case study <span aria-hidden="true">↗</span></a>
+                        <p class="service-scenario">See how a school brings attendance, reports and finance into one workflow.</p>
+                        <div class="service-card-actions"><a href="https://husseinahmad7.github.io/schooms/">Explore the ForgeEdu case study <span aria-hidden="true">↗</span></a>
+                            <a class="service-ask" href="#service-request" data-request-service="ForgeEdu" aria-label="Ask about ForgeEdu">Ask about this <span aria-hidden="true">↘</span></a>
+                        </div>
                     </article>
-                    <article class="service-card service-studio">
+                    <article class="service-card service-studio" id="service-templateer" data-service-group="Arabic &amp; documents" data-service-title="Templateer" data-brief-hint="What document do you regenerate, and which fields change each time?">
                         <p class="service-tag">Document workflows · By inquiry</p>
                         <h3>Templateer</h3>
                         <p>Ask about reusable document templates and PDF generation for your own workflow.</p>
-                        <a href="#service-request" data-request-service="Templateer">Ask about Templateer <span aria-hidden="true">↘</span></a>
+                        <p class="service-scenario">Describe a document your team regenerates from the same layout.</p>
+                        <div class="service-card-actions"><a href="#service-request" data-request-service="Templateer">Ask about Templateer <span aria-hidden="true">↘</span></a>
+                        </div>
                     </article>
                 </div>
 
@@ -500,7 +542,8 @@
                             </div>
                         </fieldset>
                         <label>What would you like to discuss?
-                            <textarea name="details" rows="4" required maxlength="600" dir="auto" placeholder="A brief goal or context is enough."></textarea>
+                            <textarea name="details" rows="4" required maxlength="600" dir="auto" aria-describedby="service-brief-hint" placeholder="A brief goal or context is enough."></textarea>
+                            <span id="service-brief-hint" class="service-brief-hint" hidden></span>
                         </label>
                         <button class="portfolio-button portfolio-button-primary" type="submit">Prepare request</button>
                         <div id="request-preview" hidden>
