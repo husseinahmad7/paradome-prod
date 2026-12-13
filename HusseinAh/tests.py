@@ -95,7 +95,7 @@ class PortfolioPageTests(TestCase):
         )
         self.assertContains(
             response,
-            "https://husseinahmad7.github.io/schooms/",
+            "https://husseinahmad7.github.io/schoolify-core/",
         )
         self.assertContains(response, "ForgeEdu")
         self.assertContains(response, reverse("users:demo_login"))
